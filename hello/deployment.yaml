@@ -4,7 +4,7 @@ metadata:
   name: hello
   namespace: hello
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels:
       app: hello
@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: hello
-          image: ghcr.io/krihal/hello:sha-6387b1b
+          image: ghcr.io/krihal/hello:sha-6193c3d
           ports:
             - containerPort: 8000
           readinessProbe:
