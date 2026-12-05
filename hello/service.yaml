@@ -4,8 +4,10 @@ metadata:
   name: hello
   namespace: hello
 spec:
+  type: NodePort
   selector:
     app: hello
   ports:
     - port: 80
       targetPort: 8000
+      nodePort: 30080
