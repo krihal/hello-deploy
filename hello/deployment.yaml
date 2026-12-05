@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: hello
-          image: ghcr.io/krihal/hello:sha-ca79bf7
+          image: ghcr.io/krihal/hello:sha-6387b1b
           ports:
             - containerPort: 8000
           readinessProbe:
