@@ -2,37 +2,36 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hello
-  namespace: hello
 spec:
-  replicas: 4
+  replicas: 2
   selector:
     matchLabels:
       app: hello
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxUnavailable: 0
-      maxSurge: 1
   template:
     metadata:
       labels:
         app: hello
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: hello
           image: ghcr.io/krihal/hello:sha-6193c3d
           ports:
-            - containerPort: 8000
+            - name: http
+              containerPort: 8000
           readinessProbe:
             httpGet:
               path: /
-              port: 8000
-            initialDelaySeconds: 2
+              port: http
             periodSeconds: 5
           livenessProbe:
             httpGet:
               path: /
-              port: 8000
+              port: http
             initialDelaySeconds: 10
             periodSeconds: 10
           resources:
@@ -41,3 +40,7 @@ spec:
               memory: 64Mi
             limits:
               memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
